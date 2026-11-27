@@ -1,4 +1,4 @@
-# squiddy-generated: graph config | spec sha256 fc915772b5e770debc7eac1d102465daed6891b46562c181e1d5063e9e738891
+# squiddy-generated: graph config | spec sha256 69d26c137ad5c693146348f31f252d9599f844b1b1f0b65cca9c95ba92082b40
 # Do not edit. Edit the spec and re-run `squiddy init`; `squiddy init --check` reports drift.
 #
 # Rendered by `squiddy init` from graph.yaml. Every value here is either a choice in
