@@ -3,7 +3,9 @@
 **Date:** 2026-11-27. **Branch:** `worktree-rustling-meandering-valiant`. **Status:** Part A done. All four steps ran
 as the return said they would, with no refusal and no schema change.
 **Addenda read:** none exist (`ls cc_tasks | grep AP-07` lists only the task file).
-**Spend:** zero model calls. Agent tokens were well under the 0.05M estimate (four CLI runs and one RESULT read).
+**Spend:** zero model calls. Agent tokens were 59,633 at the Part A boundary (`seldon dispatch part-complete`), about
+20% over the 0.05M estimate. Most of the excess came from reading SQ-154's full RESULT and from the extra unscoped
+conformance run.
 **Network:** none.
 
 ## Precondition
