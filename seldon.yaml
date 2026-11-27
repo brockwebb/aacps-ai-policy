@@ -133,3 +133,70 @@ jobs:
 # seldon by AP-03.
 decisions:
   repository: aacps-ai-policy
+
+docs:
+  # AD-013-R2: the systems-engineering documents, projections of this project's SRS_Requirement nodes, rendered by
+  # `seldon docs generate requirements|rtm` between seldon:projection markers. Declared by `seldon project new`
+  # (SEL-057) from the kit's `project_new.projections`. The requirements are the operator's needs, authored with
+  # `seldon req add --document <path>`; the command writes none.
+  projections:
+  - path: docs/se/strs.md
+    kind: requirements
+    columns:
+    - header: ID
+      source: requirement_id
+    - header: Need
+      source: description
+    - header: Source
+      source: set_by
+    - header: Status
+      source: '@status'
+  - path: docs/se/syrs.md
+    kind: requirements
+    columns:
+    - header: ID
+      source: requirement_id
+    - header: Requirement
+      source: description
+    - header: Source
+      source: set_by
+    - header: Derived from
+      source: '@derived_from'
+    - header: Method
+      source: verification_method
+    - header: Verified by
+      source: '@verified_by'
+    - header: Status
+      source: '@status'
+  - path: docs/se/icd.md
+    kind: requirements
+    columns:
+    - header: ID
+      source: requirement_id
+    - header: Interface
+      source: description
+    - header: Source
+      source: set_by
+    - header: Derived from
+      source: '@derived_from'
+    - header: Method
+      source: verification_method
+    - header: Verified by
+      source: '@verified_by'
+    - header: Status
+      source: '@status'
+  - path: docs/se/rtm.md
+    kind: rtm
+    columns:
+    - header: ID
+      source: requirement_id
+    - header: Requirement
+      source: description
+    - header: Derived from
+      source: '@derived_from'
+    - header: Method
+      source: verification_method
+    - header: Verified by
+      source: '@verified_by'
+    - header: Status and verification
+      source: '@status'
