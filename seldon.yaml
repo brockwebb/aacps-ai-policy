@@ -111,6 +111,15 @@ dispatch:
   - graphs/aacps-policy-dm/work
   - graphs/aacps-policy-dm/corpus/parsed
   - graphs/aacps-policy-dm/exports/aacps_policy_dm_graph.json
+  # The Hive (factory's board, F-046): declared by AP-06, answering factory's filing bce16d2c (factory FAC-41), the
+  # block exactly as filed; seldon AD-038-R43 (and R44) is what reads it. At launch the dispatcher mints one board
+  # identity per session into `HIVE_TOKEN`, places the notices hook on the launch line (so no PostToolUse hook for it
+  # belongs in .claude/settings.json; placed twice it would deliver twice), and guards the secrets directory. A failed
+  # mint never stops a launch. The client lives in factory; nothing of it is copied here.
+  hive:
+    mint_command: /opt/anaconda3/bin/python /Users/brock/GitHub/factory/scripts/hive.py mint
+    notices_hook: /opt/anaconda3/bin/python /Users/brock/GitHub/factory/scripts/hive.py notices --hook
+    secrets_dir: ~/.factory/hive/secrets
 
 # The sibling repositories this project's runs depend on, read by `dispatch.stations.environment_ref`. squiddy: the
 # kit the graph, extraction, secret scan and spend band come from. seldon: the dispatcher and the hooks.
