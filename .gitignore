@@ -29,3 +29,6 @@ graphs/*/evidence/*/unreleased_export/
 graphs/*/factory/scratch/
 graphs/*/factory/queries.jsonl
 graphs/**/__pycache__/
+
+# Seldon's per-machine session state (lease, stuck streak, runtime logs); never a record (SEL-020).
+.seldon/

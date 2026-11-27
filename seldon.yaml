@@ -112,3 +112,9 @@ jobs:
     log_max_line_chars: 2000
     log_max_run_bytes: 2097152
     log_retention_days: 30
+# AD-033: the decision register. Records are YAML files under docs/decisions/register/, one per record event,
+# written only by `seldon decision`; docs/decisions/REGISTER.md is rendered. Declared by `seldon project new`
+# (AD-033-R13, SEL-033): a project with none has no record of its rulings, and `seldon go` and `seldon verify`
+# say so.
+decisions:
+  repository: cozy-inventing-diffie
