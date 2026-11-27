@@ -72,4 +72,22 @@ sessions once its dispatcher merges AP-06.
 
 ## Return
 
-`seldon cc return` output: recorded below after the RESULT commit.
+`seldon cc return` was run after the RESULT commit (8729e29) and exited 0. Its outcome lines:
+
+```
+  Registered: FAC-53 aacps ai policy declares the hive in its dispatch block
+    source_file: cc_tasks/2026-11-27_FAC-53_aacps_ai_policy_declares_the_hive_in_its_dispatch_block.md
+    id: ba4ac3de...
+    state: proposed
+    source_commit: c1b76682c3f95cdf4e978cbe30d6d1f2705d4412
+    event lines committed: 808ade8
+  Bound by 8 accepted decision record(s), advisory until SEL-003 (8 new edge(s)): factory F-002, F-012, F-044, F-022, F-046, F-016, F-008, F-030
+  Recall: not configured (seldon.yaml has no `recall:` block; RECALL-001)
+  return ba4ac3de completed at filing: nothing to build (aacps-ai-policy did what the filing asked of its own repository; factory changes nothing.); its lines recorded
+  filing bce16d2c closed by its return (proposed -> completed; AD-036-R17)
+return filed: /Users/brock/GitHub/factory/cc_tasks/2026-11-27_FAC-53_aacps_ai_policy_declares_the_hive_in_its_dispatch_block.md (task ba4ac3de)
+EXIT=0
+```
+
+The return went to factory as FAC-53 (ba4ac3de). It was completed at filing because there is nothing to build, and
+filing bce16d2c is closed.
