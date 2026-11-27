@@ -24,8 +24,9 @@ prior_art:
   # form). The corpus paths resolve from seldon's file; the log, the design directory, the baseline and the verdict
   # ledger resolve from this repository. Only the baseline is this repository's own: the notes on main when the gate
   # reached it, grandfathered. Added by AP-03: its absence was the factory spec check's CRITICAL finding of 2026-11-26
-  # (cc_tasks/2026-11-26_filing_from_factory_spec_check_found_components_not_at_spec.md). No seldon command writes
-  # the block (`seldon project new` does not), so it is the ADDENDUM's lines verbatim; filed to seldon by AP-03.
+  # (cc_tasks/2026-11-26_filing_from_factory_spec_check_found_components_not_at_spec.md). AP-03 wrote the
+  # ADDENDUM's lines by hand; since seldon SEL-057, `seldon project new`'s `prior_art` step writes these same lines
+  # and the baseline, and reported `ok` on this block in AP-05.
   ref: ../seldon/seldon.yaml#prior_art
   gate:
     baseline: docs/design/AD-036_baseline.txt
@@ -128,9 +129,6 @@ jobs:
 # written only by `seldon decision`; docs/decisions/REGISTER.md is rendered. Declared by `seldon project new`
 # (AD-033-R13, SEL-033): a project with none has no record of its rulings, and `seldon go` and `seldon verify`
 # say so.
-# AP-03: `seldon project new` wrote `repository: cozy-inventing-diffie`, the name of the dispatched worktree's
-# directory, not the project's; corrected to the project's slug (project.slug above; factory registry.md). Filed to
-# seldon by AP-03.
 decisions:
   repository: aacps-ai-policy
 
