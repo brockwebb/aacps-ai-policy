@@ -11,7 +11,7 @@
  "schema_epoch": "0.1.0+2be37bcfe547",
  "generated": {
   "schema": "4b476041e2d61c9f87fc1de394751288cf60a81c3dbfdc5ca962751d18060590",
-  "config.yaml": "0f8b08e4574f683fa52f93b91e18f49f6ea7f21b992efdb2083257c6d0a70dd1",
+  "config.yaml": "c29169f6c75b7c868ffa72df5db668cbc9b0da64948c43354c867ff15cc11eda",
   "env_example": "9253327ab84e146371ce16b920423693f3e5efcadf7238faaa351aa2fca085fd",
   "generated_module": "509b50c28378e33a2f80a14d18568f49f6dee6540060e658405e57a5df0e1760",
   "generated_json_schema": "6fb56981b1d2bf7534d4ae12b3650cfb079c1c14f0958a764eda38a11019250a",
@@ -19,7 +19,7 @@
  },
  "generated_body": {
   "schema": "bffe78c0f12805c38e24e397e70bc436e4d53c630fe68e1e871ceb81be2fe592",
-  "config.yaml": "9e9ff8be1bbaf83346b1436e195d69c13b8b11a8c42f403e9c327aeca79b567f",
+  "config.yaml": "bd2b3dc3302ffdd897c63786fff38f04983e1c226e1c8abba98fd9fd7880df0a",
   "env_example": "7e220abebf2f1611ce2395be59ab953e22152ded922dc7cfa2518d58a484745c",
   "generated_module": "604e8c963cd6ef56948a34e9d891c97d25aed859d2f9a517c8b785ed170b60b8"
  },
@@ -43,15 +43,13 @@
   "ledger_index": "ledger/index.json",
   "events": "ledger/open.jsonl"
  },
- "schema_changed": true,
+ "schema_changed": false,
  "rendered": {
-  "at": "2026-11-01T04:45:51.634449+00:00",
+  "at": "2026-11-27T10:39:43.242005+00:00",
   "artifacts": {
-   "schema": "schema/aacps_policy_dm.yaml",
    "config.yaml": "config.yaml",
    "env_example": ".env.example",
-   "generated_module": "schema/generated/aacps_policy_dm_pydantic.py",
-   "generated_json_schema": "schema/generated/aacps_policy_dm.schema.json"
+   "gitignore": ".gitignore"
   }
  }
 }

@@ -158,29 +158,38 @@ def emit(entry: dict, resolved: dict | None, graph, classes: dict) -> list:
             out.append(classes["Supersedes"](subject=entry["id"], object=older, method="manifest",
                                              mechanism="re-publication by the same publisher, recorded in "
                                                        "corpus/admission/dispositions.yaml"))
-        seen_org = set()
-        for a in authorships:
-            pid = person_id(a["display_name"], a.get("orcid"))
-            out.append(classes["Person"](id=pid, name=a["display_name"], name_normalized=slug(a["display_name"]),
-                                         orcid=_orcid(a.get("orcid")),
-                                         openalex_author_id=a.get("openalex_author_id"),
-                                         method="openalex" if oa else "manifest"))
-            out.append(classes["AuthoredBy"](subject=entry["id"], object=pid,
-                                             author_position=int(a.get("position", 0)),
-                                             raw_name=a.get("raw_author_name") or a["display_name"],
+        # AP-03 (squiddy SQ-146, `squiddy init --check` "emitter-cannot-write"): the authorship half is CONDITIONAL
+        # ON THE GRAPH DECLARING ITS CLASSES, by the K-001 guard the seed already uses for `Decision`. This graph
+        # reuses fss-policy-kg's Document, which carries no authorship (docs/design/2026-10-31_DN-001_scope.md
+        # section 4), and no manifest entry names an author: a policy text is issued by its publisher. The names stay
+        # on the Work as `authors_raw` above, so nothing is lost; declaring Person and AuthoredBy (a schema epoch and
+        # a design note, per CLAUDE.md) turns the nodes on.
+        if {"Person", "AuthoredBy"} <= set(classes):
+            seen_org = set()
+            for a in authorships:
+                pid = person_id(a["display_name"], a.get("orcid"))
+                out.append(classes["Person"](id=pid, name=a["display_name"], name_normalized=slug(a["display_name"]),
+                                             orcid=_orcid(a.get("orcid")),
+                                             openalex_author_id=a.get("openalex_author_id"),
                                              method="openalex" if oa else "manifest"))
-            for inst in a.get("institutions") or []:
-                if not inst.get("display_name"):
+                out.append(classes["AuthoredBy"](subject=entry["id"], object=pid,
+                                                 author_position=int(a.get("position", 0)),
+                                                 raw_name=a.get("raw_author_name") or a["display_name"],
+                                                 method="openalex" if oa else "manifest"))
+                if not {"Organization", "AffiliatedWith"} <= set(classes):
                     continue
-                oid = f"org:{slug(inst['display_name'])}"
-                if oid not in seen_org:
-                    seen_org.add(oid)
-                    out.append(classes["Organization"](id=oid, name=inst["display_name"], ror=inst.get("ror"),
-                                                       openalex_institution_id=inst.get("openalex_institution_id"),
-                                                       country_code=inst.get("country_code"),
-                                                       method="openalex"))
-                out.append(classes["AffiliatedWith"](subject=pid, object=oid, as_of_work=entry["id"],
-                                                     method="openalex"))
+                for inst in a.get("institutions") or []:
+                    if not inst.get("display_name"):
+                        continue
+                    oid = f"org:{slug(inst['display_name'])}"
+                    if oid not in seen_org:
+                        seen_org.add(oid)
+                        out.append(classes["Organization"](id=oid, name=inst["display_name"], ror=inst.get("ror"),
+                                                           openalex_institution_id=inst.get("openalex_institution_id"),
+                                                           country_code=inst.get("country_code"),
+                                                           method="openalex"))
+                    out.append(classes["AffiliatedWith"](subject=pid, object=oid, as_of_work=entry["id"],
+                                                         method="openalex"))
     elif kind == "local_document":
         # The headings are read from the file at emit time rather than carried in the manifest: a
         # manifest entry is an inventory row and a table of contents is not one. The file's hash is

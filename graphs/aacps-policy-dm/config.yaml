@@ -217,6 +217,7 @@ engine:
     - withheld_reason
   - source: inbox
     dir: intake/inbox
+  visibility: private
   emit:
   - metadata_document:
       fields:
