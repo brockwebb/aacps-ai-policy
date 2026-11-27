@@ -86,6 +86,11 @@ classes:
         range: integer
   - name: StatedIn                   # (Obligation | Definition)-[:STATED_IN]->(Work)
     is_a: Edge
+    # AP-03: squiddy SQ-151 (42e15fa1, 2026-11-27) added a base `StatedIn`, (Pattern)-[:STATED_IN]->(Work |
+    # ExternalReference | Passage) with a required `locator`. This graph's is a different class under the same name,
+    # declared by AP-02 before the base had one, so it says so (the kit's own remedy, as graphs/library does for
+    # `Mentions`). Filed to squiddy by AP-03.
+    override: true
     description: >-
       (Obligation | Definition)-[:STATED_IN]->(Work): the document a statement was extracted from, with its located
       span. fss-policy-kg ties an Obligation to its document through Segment and a `source_doc` property; this graph
