@@ -1,0 +1,9 @@
+# AD-036-R4 baseline for aacps-ai-policy: every gated design note on aacps-ai-policy main when the prior-art gate
+# reached this repository (AP-03 Part A, 2026-11-27, main at b831ef6; read from `git ls-files docs/design`, so an
+# untracked note is not baseline). These are grandfathered, not re-litigated: the gate (the commit hook, `seldon
+# verify`, `seldon cc register`) applies to a note NOT listed here. Addenda and errata are exempt by seldon's
+# `prior_art.gate.exempt_globs` and not listed. Never extended: a note added after this list needs a passing
+# `seldon prior-art verify`.
+docs/design/2026-10-31_DN-001_scope.md
+docs/design/2026-10-31_DN-002_prior_analysis_anchors.md
+docs/design/2026-11-01_DN-003_extraction_and_conflict_pass.md
