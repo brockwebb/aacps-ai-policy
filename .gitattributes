@@ -3,3 +3,5 @@
 # file is valid JSONL with unique event_ids before main moves; git's union driver alone cannot see a fused or
 # duplicated line.
 seldon_events.jsonl merge=union
+state/prior_art_queries.jsonl merge=union
+state/prior_art_verdicts.jsonl merge=union
