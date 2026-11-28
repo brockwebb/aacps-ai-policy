@@ -207,3 +207,15 @@ docs:
       source: '@verified_by'
     - header: Status and verification
       source: '@status'
+
+# RECALL-001 / AD-031-R5: `seldon cc register` hands each task the hits from this repository's history (and its
+# `decisions.repositories` siblings') it has reason to open, by REFERENCE to seldon's one block (AD-031-R6); a key
+# written here overrides the referenced one. The served arm is off: the kit's `served.graphs` names the kit's
+# siblings, and the `touch` selection does not run it. Written by `seldon project new` (SEL-060).
+recall:
+  ref: ../seldon/seldon.yaml#recall
+  served:
+    enabled: false
+    k: 20
+    rrf_k: 60
+    graphs: {}
