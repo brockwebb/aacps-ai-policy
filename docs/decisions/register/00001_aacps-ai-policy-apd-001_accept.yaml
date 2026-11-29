@@ -1,3 +1,4 @@
+seq: 1
 event: accept
 id: aacps-ai-policy:APD-001
 date: '2026-10-31'
@@ -29,3 +30,5 @@ consumer:
 - docs/design/2026-10-31_DN-002_prior_analysis_anchors.md
 written_by: seldon decision 0.1.0
 provisional_id: b4bd4f9e0e28684993b354a2501d3fcb744a6ce998a5a83e303dd89a3d87deb1
+prev_hash: '0000000000000000000000000000000000000000000000000000000000000000'
+record_hash: fb6c34fc77fdd0a29914b148bc5654d56ccdcd6b750544a73b328f2e83800209
