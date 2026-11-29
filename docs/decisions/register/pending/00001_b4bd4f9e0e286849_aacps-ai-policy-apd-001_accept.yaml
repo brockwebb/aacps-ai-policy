@@ -1,0 +1,31 @@
+event: accept
+id: aacps-ai-policy:APD-001
+date: '2026-10-31'
+decided_by: operator
+operator_stated: false
+receipts:
+- docs/design/2026-10-31_DN-002_prior_analysis_anchors.md#L51-L52 (DN-002 records the operator's earlier review thread, claude.ai, October 2026, as rejecting it)
+- factory U-aa703882 (FAC-40 extraction; filing 1625fd48)
+reason: 'AP-10 Part B: placing factory filing 1625fd48''s statement U-aa703882. The operator''s earlier thread rejected the speculation (DN-002); no record held it as a decision. Not operator-stated: the words are DN-002''s report of his ruling, not his own.'
+kind: decision
+status: accepted
+statement: The corpus and the public comment on AACPS draft Policy DM carry no speculation about individual committee members' motives, because no text in the corpus evidences a motive.
+source:
+  path: docs/design/2026-10-31_DN-002_prior_analysis_anchors.md
+  lines:
+  - 51
+  - 52
+  sha256: a7fb73fad7d0fb6cbd3b5cbae7612a3a0367a1da10ea5853ba65a7df47e3dc55
+  text: |-
+    Out of scope: speculation about individual committee members' motives (no textual evidence; the operator's
+    earlier thread rejected it), the testing-policy history and open-office analogies (side points, not corpus).
+scope:
+- aacps-ai-policy
+rationale:
+  path: docs/design/2026-10-31_DN-002_prior_analysis_anchors.md
+  anchor: DN-002 Corpus added by this note, Out of scope
+consumer:
+- docs/findings/2026-11-01_anchor_evidence.md
+- docs/design/2026-10-31_DN-002_prior_analysis_anchors.md
+written_by: seldon decision 0.1.0
+provisional_id: b4bd4f9e0e28684993b354a2501d3fcb744a6ce998a5a83e303dd89a3d87deb1

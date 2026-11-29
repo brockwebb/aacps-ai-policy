@@ -120,6 +120,14 @@ dispatch:
     mint_command: /opt/anaconda3/bin/python /Users/brock/GitHub/factory/scripts/hive.py mint
     notices_hook: /opt/anaconda3/bin/python /Users/brock/GitHub/factory/scripts/hive.py notices --hook
     secrets_dir: ~/.factory/hive/secrets
+  # Project premises (seldon AD-038-R42, SEL-054): each check runs before every launch; a false one refuses the launch
+  # as `project_premise_false` while merges and redrives go on. Declared by AP-10, answering factory's filing 380fd425
+  # (cc_tasks/2026-11-27_filing_from_factory_declare_the_grant_premise_in_aacps_ai_policys_dispatch_block.md), the
+  # item exactly as filed and as `cost_manager.py premise` printed it on 2026-11-29. The grant is factory's bank (F-045);
+  # this repository keeps no budget of its own and no copy of the cost manager.
+  premises:
+  - statement: "aacps-ai-policy's seldon_sessions grant has room"
+    check: /opt/anaconda3/bin/python /Users/brock/GitHub/factory/scripts/cost_manager.py status --project aacps-ai-policy --unit seldon_sessions --stop-only
 
 # The sibling repositories this project's runs depend on, read by `dispatch.stations.environment_ref`. squiddy: the
 # kit the graph, extraction, secret scan and spend band come from. seldon: the dispatcher and the hooks.
