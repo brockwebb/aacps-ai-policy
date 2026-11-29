@@ -105,3 +105,16 @@ So 2 of the 5 were not his words (40%), against FAC-62's sampled 6 of 40 (15%). 
 **The grant premise (380fd425):** `dispatch.premises` now carries the filed item word for word, and the check exits 0 (944,791 of 1,000,000 remaining). That filing stays `proposed` here, because one `seldon cc return` closes one filing. That gap is filed to seldon as `d1a92cfa`.
 
 What factory does: add these five dispositions to `site/never_built.html` and the next unclaimed count. Nothing else is asked.
+
+## The return, as run
+
+1. The first run was `seldon cc return <this task> --answers aacps-ai-policy:1625fd48`, after the RESULT commit (`5c1a3a1`). It wrote and registered `factory/cc_tasks/2026-11-29_FAC-91_aacps_ai_policy_declares_its_grant_premise_and_places_the_five_things.md` (task `37fa0047`). It then reported `ERROR: the return is not complete: ... is not committed in factory (?? ...)`. Factory's `seldon_events.jsonl` was already staged when the registration ran, so the registration's commit was skipped. Because the return was incomplete, the filing was not closed.
+2. A re-run reported `return already filed` and the same ERROR, with exit 1. A re-run does not retry the commit.
+3. The registration would have committed that one file, so it was committed alone in factory as `082d11f`, by pathspec. The commit's stat is that one file, 44 insertions, and nothing else of factory's index went in. Factory's tree was clean afterwards, because its dispatcher had meanwhile reconciled the staged events file.
+4. A third run exited 0 with `return already filed: ... (task 37fa0047)`. This repository's event store recorded filing `1625fd48` going `proposed -> accepted -> in_progress -> completed` (AD-036-R17).
+
+`380fd425` stays `proposed`, as the section above explains. It is filed to seldon as `d1a92cfa`.
+
+Two findings for seldon, from step 1 and step 2, are not filed separately and are noted here for seldon's answer to `d1a92cfa`:
+- A return whose registration hits `store_dirty_before_registration` in the consumer is left untracked there. That dirties the consumer's tree (its c7).
+- Re-running `seldon cc return` does not finish the commit.
