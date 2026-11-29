@@ -48,7 +48,7 @@ Acceptance: `sh -c "grep -q 'cost_manager.py status --project aacps-ai-policy --
 
 ## Part B: the five statements (factory 1625fd48)
 
-Each statement was read against its source lines on this branch before it was placed. The filing's warning held: about one in seven is not his words. Here two of the five are not his: the DN-003 line and the deadline line.
+Each statement was read against its source lines on this branch before it was placed. The filing warned that about one in seven would not be his words. Here two of the five are not: the DN-003 line and the deadline line.
 
 | id | source | read against its lines | disposition | where it now lives |
 |---|---|---|---|---|
@@ -98,9 +98,9 @@ This answers factory filing `1625fd48` (FAC-62's five statements). It also repor
 | a decision nothing held, now recorded | 1 | `U-aa703882` → `aacps-ai-policy:APD-001` (accepted, `decided_by: operator`; pending in the register until the merge numbers it) |
 | not a need or decision | 2 | `U-cf7807a9` (not his words: DN-003's reservation of his call); `U-5b955e3f` (not his words: AACPS's posted comment rules, a fact of the moment; DN-001 section 1 holds it) |
 
-So 2 of the 5 were not his words, close to FAC-62's one-in-seven sampling rate.
+So 2 of the 5 were not his words (40%), against FAC-62's sampled 6 of 40 (15%). Five statements are too few for that gap to mean anything.
 
-**Why the two needs are `undecided`:** this repository's `comment/` holds only its `.gitkeep`, and there is no record of whether one went out before the window closed on 2026-11-21. Drafting was Desktop's under the operator's name (AP-02 RESULT section 8). If the factory's record or a Desktop thread shows the comment was sent and what it asked, that settles both as `built` or `declined`. aacps-ai-policy will take that as a filing.
+**Why the two needs are `undecided`:** this repository's `comment/` holds only its `.gitkeep`, and there is no record of whether a comment went out before the window closed on 2026-11-21. Drafting was Desktop's under the operator's name (AP-02 RESULT section 8). If the factory's record or a Desktop thread shows the comment was sent and what it asked, that settles both as `built` or `declined`. aacps-ai-policy will take that as a filing.
 
 **The grant premise (380fd425):** `dispatch.premises` now carries the filed item word for word, and the check exits 0 (944,791 of 1,000,000 remaining). That filing stays `proposed` here, because one `seldon cc return` closes one filing. That gap is filed to seldon as `d1a92cfa`.
 
