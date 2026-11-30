@@ -72,6 +72,13 @@ Part B acceptance: `sh -c "grep -q '380fd425' cc_tasks/*aacps_ai_policys_four_op
 
 The return is written once from the section below with `--answers aacps-ai-policy:a40e3ae4`. Re-runs with `--answers aacps-ai-policy:4ca46b7f` and then `--answers aacps-ai-policy:e6e32291` find that return and close each filing against it, through the same existing-return path. The section answers all three. This is the gap `d1a92cfa` reports. It is worked here with seldon's own code path, and nothing was hand-closed. It is noted for SEL-074: until a repeatable `--answers` lands, the re-run path does close a second filing, but only when someone knows to run it.
 
+### As run
+
+1. The first check found factory's `seldon_events.jsonl` modified. That is the condition that left AP-10's return uncommitted. After 90 seconds factory's dispatcher had reconciled it and the tree was clean, so the return was filed then.
+2. `seldon cc return <AP-11> --answers aacps-ai-policy:a40e3ae4` wrote and registered `factory/cc_tasks/2026-11-30_FAC-114_aacps_ai_policy_s_four_open_filings_are_answered_its_two_needs_notes_t.md` (task `1219c352`, factory commits `37c14d3` and `4a3cfbf`). It printed `filing a40e3ae4 closed by its return (proposed -> completed; AD-036-R17)`. Afterwards factory's tree was clean.
+3. Re-runs with `--answers aacps-ai-policy:4ca46b7f` and `--answers aacps-ai-policy:e6e32291` each printed `return already filed: ... FAC-114 ... (task 1219c352)` and closed the named filing.
+4. `seldon dispatch status` now shows `open tasks : 0`. None of `380fd425`, `a40e3ae4`, `4ca46b7f` or `e6e32291` is open. Their state changes are in this branch's `seldon_events.jsonl`.
+
 ## Checks
 
 - Gate: `/Users/brock/GitHub/squiddy/.venv/bin/python -m pytest tests/ -q -p no:cacheprovider` gave `32 passed`.
