@@ -33,3 +33,6 @@ graphs/**/__pycache__/
 
 # Seldon's per-machine session state (lease, stuck streak, runtime logs); never a record (SEL-020).
 .seldon/
+
+# macOS Finder's per-folder file; never a record (SEL-212).
+.DS_Store
