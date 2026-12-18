@@ -230,3 +230,11 @@ recall:
     k: 20
     rrf_k: 60
     graphs: {}
+  # AP-14 (factory plan W16; DN-029 section 2; seldon SEL-246; the same entry as factory FAC-431's): aacps-ai-policy's
+  # launches call factory's context manager once each. seldon reads this key from THIS block as written, never through
+  # the `ref:` above (seldon `recall.context_settings`), so it is set here. The same command line as seldon's and
+  # factory's: the primary checkout's unit, so a launch from any worktree runs the unit as merged on factory's main.
+  # Timeout: seldon's value for the same command (FAC-426 measured 8.5 s, SEL-246 8.6 s; 30 s is about 3.5 times that).
+  # Past it, or on a failure, the launch goes on without the section, recorded.
+  context_command: /opt/anaconda3/bin/python /Users/brock/GitHub/factory/scripts/context_manager.py launch
+  context_timeout_s: 30

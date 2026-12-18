@@ -1,0 +1,11 @@
+{
+ "events": [
+  "PostToolUseFailure"
+ ],
+ "heading": "Context manager (DN-029): the failure just reported contains text a lesson in the decision register is keyed on. The lesson, recorded from earlier sessions:",
+ "keys": {},
+ "min_error_chars": 16,
+ "repository": "aacps-ai-policy",
+ "task_file": "/Users/brock/GitHub/aacps-ai-policy/.claude/worktrees/polished-watching-haven/cc_tasks/2026-12-13_AP-14_aacps_ai_policys_launches_call_the_context_manager.md",
+ "written_at": "2026-12-18T03:21:23+00:00"
+}
